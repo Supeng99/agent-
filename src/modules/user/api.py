@@ -1,9 +1,12 @@
+from agent.src.core.exceptions import BizException
+from agent.src.modules.user.model import User
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from agent.src.infra.database import get_db
 from agent.src.core.base_schema import ResponseSchema
 from agent.src.modules.user.service import UserService
 from agent.src.modules.user.schema import UserCreate, UserRead
+from agent.src.core.deps import get_current_user
 
 
 router = APIRouter(prefix="/users",tags=["User"])
@@ -12,13 +15,25 @@ def get_user_service(db: AsyncSession = Depends(get_db)) -> UserService:
     return UserService(db)
 
 
-@router.post("",response_model=ResponseSchema[UserRead])
+@router.post("",response_model=ResponseSchema[UserRead],summary="创建用户")
 async def create_user(
     data: UserCreate,
     svc: UserService = Depends(get_user_service)
 ):
     user = await svc.create_user(data)
     return ResponseSchema[UserRead](data=UserRead.model_validate(user))
+
+
+# /api/v1/users/me
+@router.get("/me",response_model=ResponseSchema[UserRead],summary="获取当前用户信息")
+async def get_current_user(
+    current_user: User = Depends(get_current_user),
+    
+):
+    if not current_user:
+        raise BizException(message="未登录")
+    
+    return ResponseSchema(data=UserRead.model_validate(current_user))
 
 
 @router.get("/{user_id}",response_model=ResponseSchema[UserRead])
@@ -37,3 +52,6 @@ async def list_users(
 ):
     users = await svc.list_users(offset,limit)
     return ResponseSchema[list[UserRead]](data=[UserRead.model_validate(u) for u in users])
+
+
+

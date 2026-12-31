@@ -1,0 +1,35 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# 环境变量 / 密钥
+.env
+.env.*
+!.env.example
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# 数据库 / 缓存 / 对象存储 挂载数据
+docker/docker/mysql/
+docker/docker/redis_data/
+docker/docker/minio_data/
+
+# 日志
+*.log
+logs/

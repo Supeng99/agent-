@@ -9,7 +9,7 @@ services:
       MYSQL_CHARSET: utf8mb4
       MYSQL_COLLATION: utf8mb4_unicode_ci
     volumes:
-      - ./docker/mysql/data:/var/lib/mysql
+      - mysql-data:/var/lib/mysql
       - ./docker/mysql/init:/docker-entrypoint-initdb.d
     ports:
       - "3307:3306"
@@ -43,6 +43,9 @@ services:
     command: server /data --console-address ":9001"
     networks:
       - app-network
+
+volumes:
+  mysql-data:
 
 networks:
   app-network:

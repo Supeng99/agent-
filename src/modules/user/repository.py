@@ -1,12 +1,12 @@
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.core.base_repository import BaseRepository
-from src.modules.user.model import User
+from agent.src.core.base_repository import BaseRepository
+from agent.src.modules.user.model import User
 
 
 class UserRepository(BaseRepository[User]):
     def __init__(self, db: AsyncSession):
-        super().__init__(db, User)
+        super().__init__(User, db)
 
 
     async def get_by_username(self, username: str) -> User | None:

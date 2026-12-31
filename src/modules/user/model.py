@@ -1,6 +1,8 @@
 from sqlalchemy import String
-from sqlalchemy import Mapped, mapped_column
-from core.base_model import BaseModel
+from sqlalchemy.orm import Mapped, mapped_column
+from agent.src.core.base_model import BaseModel
+import datetime
+
 
 
 class User(BaseModel):
@@ -10,3 +12,5 @@ class User(BaseModel):
     email: Mapped[str] = mapped_column(String(100),unique=True,index=True,comment="邮箱")
     hashed_password: Mapped[str] = mapped_column(String(255),comment="密码哈希值")
     is_active: Mapped[bool] = mapped_column(default=True,comment="是否激活")
+    is_superuser: Mapped[bool] = mapped_column(default=False,comment="是否超级用户")
+    last_login: Mapped[datetime.datetime | None] = mapped_column(default=None,comment="最后登录时间")

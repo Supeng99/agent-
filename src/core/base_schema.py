@@ -5,7 +5,7 @@ from pydantic import BaseModel
 T = TypeVar("T")
 
 
-class Response(BaseModel, Generic[T]):
+class ResponseSchema(BaseModel, Generic[T]):
     code: int= 200
     msg: str= "success"
     data: Optional[T] = None
